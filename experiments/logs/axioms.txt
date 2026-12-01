@@ -143,3 +143,4 @@ def PrimeDynamics.GlobalAttraction : Prop :=
 'PrimeDynamics.return_count_weights_mod13' depends on axioms: [propext]
 'PrimeDynamics.mixed_two_step_residue' depends on axioms: [propext]
 'PrimeDynamics.six_orders_exclude_780' depends on axioms: [propext, Quot.sound]
+'PrimeDynamics.mixed_second_prime_table' depends on axioms: [propext, Classical.choice, Quot.sound]

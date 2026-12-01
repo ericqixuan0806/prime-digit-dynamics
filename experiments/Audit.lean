@@ -143,3 +143,4 @@ open PrimeDynamics
 #print axioms return_count_weights_mod13
 #print axioms mixed_two_step_residue
 #print axioms six_orders_exclude_780
+#print axioms mixed_second_prime_table

@@ -148,4 +148,30 @@ theorem six_orders_exclude_780 {s : ℕ}
   rintro ⟨m,rfl⟩
   omega
 
+
+/-- The six pairs of second-step prime and duration class surviving both records. -/
+def mixedSecondLength (q s : ℕ) : Bool :=
+  (q == 17 && s%16 == 1) || (q == 29 && s%28 == 6) ||
+  (q == 43 && s%21 == 14) || (q == 53 && s%13 == 3) ||
+  (q == 67 && s%33 == 20) || (q == 71 && s%35 == 34)
+
+/-- Enumerate t and s modulo q-1. Fermat identifies the two inverse powers
+    in B = 3*(1+3/10^t)/100-3. The first record has at least q-1 prime states. -/
+def checkMixedSecondPrime (q : ℕ) : Bool :=
+  if q < 11 ∨ ¬ q.Prime then true else
+    let residues := List.range (q-1)
+    let powers := residues.map fun j => 10^j%q
+    let inv100 := 10^(q-3)%q
+    let compatible := residues.any fun i =>
+      let invA := 10^(q-1-i)%q
+      let B := (3*(1+3*invA)*inv100+q-3)%q
+      i%(Nat.gcd 6 (q-1)) == 2%(Nat.gcd 6 (q-1)) &&
+        powers.all (fun h => h*B%q != 9%q)
+    residues.all fun j =>
+      (compatible && ((10^j+7)%q == 0)) == mixedSecondLength q j
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 4000000 in
+theorem mixed_second_prime_table : ∀ q : Fin 100, checkMixedSecondPrime q.val = true := by decide
+
 end PrimeDynamics
