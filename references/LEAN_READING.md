@@ -49,3 +49,9 @@ MIT 页面标注更新至 2026-11-24 05:25 UTC。逐项对照其 SHA256SUMS 后�
 ## 2026-11-27　沿同一路径保留端点项
 
 重新从主镜像固定提交 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 读取 ChainSlopeWindows/LevelOfCongruence.lean，与先前选读件逐字节相同，SHA-256 为 b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4。s_lower5 固定同一 u₀ 和 u，分别取得整除、计数与斜率不等式，通过权重非负性合并为同一个量的下界；key_identity5 把相同的对数主项重写为精确等式。对应本题，T8 只把同一段首末位的局部不等式相加。Z3 的两个有界端点函数分别控制同一返回的物理步数与余因子积，先验证每条允许的边，再沿相容路径消去中间项。端点函数及所有常数由本题模 10、模 13 的计算得到；没有用到参考项目的任何数论结论。[选读源码](https://github.com/CocoSgt/riemann-hypothesis-lean/blob/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean)
+
+## 2026-12-02　相容剩余类与完备性的使用位置
+
+从主镜像提交 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 直接读取 Development/AbelianVarietyTheory/Proofs/DivisorProofs/CotangentInverseLimitCompatible.lean。其 Git 对象内容的 SHA-256 为 f0b739daf64708f3ae629d23a1a252d3dfd2583ba2f7e547022cece7c1fe102b。第 18–75 行的 exists_of_compat 假设系数环对 (p) 预完备、模有限生成，各层投影满射，核被相应的 pⁿ 倍子模控制，pⁿ 杀掉第 n 层。证明先把相邻层的修正写成 pⁿ 倍，归纳得到任意两层兼容。第 69 行才调用 IsPrecomplete.prec' 从系数序列取得共同的提升。
+
+Z4 中对应的相邻修正可直接从返回词的精确仿射式求出，反向经过一个词使终点的差多一个 21 或 441 因子，于是每个无限形式词确定唯一相容剩余族。普通正整数不具有上述完备性。固定词 (3,7) 的相容值 −97/79 具体展示了二者的距离。Z4′ 仅用有限 CRT 给每个允许的有限词找一个整数，再对同一普通初值可占的剩余类计数。全部定理对上游的数域、形式群与 RH/GRH 都没有依赖。[固定版本的选读源码](https://github.com/CocoSgt/riemann-hypothesis-lean/blob/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/CotangentInverseLimitCompatible.lean#L18-L75)
