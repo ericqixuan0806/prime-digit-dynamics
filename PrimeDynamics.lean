@@ -12,3 +12,6 @@ import PrimeDynamics.RecordSpacing
 import PrimeDynamics.TransferDigits
 import PrimeDynamics.AscentReturns
 import PrimeDynamics.RecordDigitWindows
+import PrimeDynamics.AdjacentGap
+import PrimeDynamics.RegularRecords
+import PrimeDynamics.ReturnLifts

@@ -109,4 +109,16 @@ theorem reciprocal_tail_of_shell_counts (S : ℕ → Prop) [DecidablePred S] (Y 
       ((prefixes n).trans (hc.sum_le_tsum _ (fun i _ => hc0 i)))
   exact ⟨summable_of_sum_range_le fn allBounds, Real.tsum_le_of_sum_range_le fn allBounds⟩
 
+open Filter in
+/-- Summability forces all of the record lengths past each fixed threshold. -/
+theorem record_lengths_eventually_large {u : ℕ → ℝ} {t : ℕ → ℕ}
+    (sum : Summable u) (lower : ∀ b, 1/(10:ℝ)^(t b) ≤ u b) (H : ℕ) :
+    ∀ᶠ b in atTop, H < t b := by
+  have tiny := (tendsto_order.mp sum.tendsto_atTop_zero).2 (1/(10:ℝ)^H) (by positivity)
+  filter_upwards [tiny] with b small
+  by_contra! short
+  have powers := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 10) short
+  have back := one_div_le_one_div_of_le (by positivity : (0:ℝ)<10^(t b)) powers
+  exact (not_lt_of_ge (back.trans (lower b))) small
+
 end PrimeDynamics

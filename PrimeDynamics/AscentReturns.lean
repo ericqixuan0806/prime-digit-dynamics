@@ -25,9 +25,12 @@ private def reverseRun (u d k : ℕ) : List (ℕ × ℕ) := (u,d)::List.replicat
 
 /-- The first two inputs count pure steps. A positive final entry selects
     the (9,7,7) word and gives its last run length, including its nonunit edge. -/
+def reverseReturnWord (i : Fin 2) (j : Fin 5) (k : Fin 6) : List (ℕ × ℕ) :=
+  if k.val = 0 then reverseRun 7 9 j.val ++ reverseRun 3 7 i.val
+  else reverseRun 7 9 (k.val-1) ++ reverseRun 7 3 j.val ++ reverseRun 9 7 i.val
+
 def returnSource13 (y : Fin 13) (i : Fin 2) (j : Fin 5) (k : Fin 6) : Option ℕ :=
-  reverseSteps13 y.val (if k.val = 0 then reverseRun 7 9 j.val ++ reverseRun 3 7 i.val
-    else reverseRun 7 9 (k.val-1) ++ reverseRun 7 3 j.val ++ reverseRun 9 7 i.val)
+  reverseSteps13 y.val (reverseReturnWord i j k)
 
 def returnUpper13 (x : ℕ) : ℕ := (([0,1,1,0,0,0,0,1,2,0,2,2,0] : List ℕ)[x]?).getD 0
 def returnLower13 (x : ℕ) : ℕ := (([0,3,1,5,2,0,4,1,0,3,0,4,2] : List ℕ)[x]?).getD 0

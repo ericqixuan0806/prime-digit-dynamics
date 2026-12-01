@@ -1,0 +1,327 @@
+{
+  "cycle_models": {
+    "counts": {
+      "integer_candidates": 68,
+      "pass_order_and_digit_conditions": 18
+    },
+    "periods_tested": [
+      3,
+      12
+    ]
+  },
+  "graph": {
+    "counts": {
+      "distinct_interdivision_heads": 31305,
+      "long_interdivision_heads": 4,
+      "long_two_reductions_from_seven": 24,
+      "ordered_long_three_seven_pairs": 0,
+      "ordered_low_pairs_with_pure_bridge": 541,
+      "regular_low_records": 0,
+      "regular_records": 659,
+      "two_reductions_from_seven": 1282,
+      "two_reductions_with_seven_factor": 258
+    },
+    "examples": {
+      "long_two_reductions": {
+        "excess": 2811041,
+        "path": [
+          9227,
+          10253,
+          102533,
+          1025333,
+          10253333,
+          317
+        ],
+        "runs": [
+          [
+            1,
+            9,
+            9227,
+            10253
+          ],
+          [
+            4,
+            323449,
+            10253,
+            317
+          ]
+        ]
+      }
+    }
+  },
+  "mixed_family": {
+    "first_form": [
+      100000370000210,
+      10176972864159
+    ],
+    "short_true_example": [
+      64556519,
+      645565199,
+      62676233,
+      626762333,
+      58575919
+    ],
+    "sieve_witnesses": {
+      "1000003": 0,
+      "10627": 0,
+      "11": 0,
+      "13": 1,
+      "2": 0,
+      "3": 1,
+      "5": 0,
+      "7": 3,
+      "941": 0
+    },
+    "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1000003,
+      1,
+      1,
+      941,
+      1,
+      1,
+      1,
+      10627
+    ]
+  },
+  "mixed_second_division": [
+    {
+      "next_length_residue": 1,
+      "order": 16,
+      "previous_length_residues": [
+        8
+      ],
+      "prime": 17
+    },
+    {
+      "next_length_residue": 3,
+      "order": 18,
+      "previous_length_residues": [],
+      "prime": 19
+    },
+    {
+      "next_length_residue": 10,
+      "order": 22,
+      "previous_length_residues": [],
+      "prime": 23
+    },
+    {
+      "next_length_residue": 6,
+      "order": 28,
+      "previous_length_residues": [
+        6
+      ],
+      "prime": 29
+    },
+    {
+      "next_length_residue": 14,
+      "order": 21,
+      "previous_length_residues": [
+        2,
+        8,
+        11,
+        17,
+        20
+      ],
+      "prime": 43
+    },
+    {
+      "next_length_residue": 15,
+      "order": 46,
+      "previous_length_residues": [],
+      "prime": 47
+    },
+    {
+      "next_length_residue": 3,
+      "order": 13,
+      "previous_length_residues": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        11,
+        12
+      ],
+      "prime": 53
+    },
+    {
+      "next_length_residue": 15,
+      "order": 58,
+      "previous_length_residues": [],
+      "prime": 59
+    },
+    {
+      "next_length_residue": 53,
+      "order": 60,
+      "previous_length_residues": [],
+      "prime": 61
+    },
+    {
+      "next_length_residue": 20,
+      "order": 33,
+      "previous_length_residues": [
+        2,
+        8,
+        20,
+        23,
+        29,
+        32
+      ],
+      "prime": 67
+    },
+    {
+      "next_length_residue": 34,
+      "order": 35,
+      "previous_length_residues": [
+        0,
+        1,
+        8,
+        9,
+        11,
+        12,
+        14,
+        17,
+        18,
+        19,
+        21,
+        23,
+        25,
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "prime": 71
+    },
+    {
+      "next_length_residue": 5,
+      "order": 96,
+      "previous_length_residues": [],
+      "prime": 97
+    }
+  ],
+  "return_count_mod13": {
+    "edge_counts": [
+      81,
+      305
+    ],
+    "lower_slacks": [
+      0,
+      9,
+      35,
+      21,
+      41,
+      0,
+      0,
+      16,
+      18,
+      16,
+      21,
+      28,
+      45
+    ],
+    "lower_weights": [
+      0,
+      204,
+      203,
+      60,
+      135,
+      0,
+      185,
+      207,
+      216,
+      119,
+      211,
+      347,
+      260
+    ],
+    "total_by_exponent_0_to_12": [
+      12,
+      81,
+      842,
+      7384,
+      67003,
+      602141,
+      5429070,
+      48901015,
+      440601688,
+      3969479250,
+      35762957023,
+      322202879869,
+      2902863454151
+    ],
+    "upper_slacks": [
+      0,
+      4057,
+      13057,
+      10563,
+      2611,
+      32761,
+      14530,
+      138,
+      17262,
+      6445,
+      15280,
+      26091,
+      5118
+    ],
+    "upper_weights": [
+      0,
+      77,
+      77,
+      23,
+      51,
+      1,
+      70,
+      78,
+      82,
+      45,
+      80,
+      131,
+      98
+    ]
+  },
+  "return_lifts": {
+    "ordered_pairs_lifted": 3600,
+    "prefix_counts_at_thresholds_0_to_12": [
+      1,
+      60,
+      650,
+      9500,
+      127500,
+      1750000,
+      23875000,
+      326250000,
+      4456250000,
+      60875000000,
+      831562500000,
+      11359375000000,
+      155171875000000
+    ],
+    "unit_endpoints_per_word": 12,
+    "words": 60
+  },
+  "seven_exit_times": [
+    4,
+    2,
+    3,
+    5,
+    null,
+    1
+  ],
+  "six_step_witness": {
+    "certificate_nodes_except_two": 77,
+    "hypothetical_pure_hit_step": 4,
+    "next_true_cofactor": 2850941,
+    "record_end": 254873302333333,
+    "seed": 254874066953239
+  }
+}
