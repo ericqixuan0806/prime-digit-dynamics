@@ -2,7 +2,7 @@
 
 素数 p 的后继是 10p+(p mod 10) 的最大素因子。研究目标是证明所有素数被已知 26 周期吸引，或构造一个严格反例。当前总猜想仍待证明。
 
-从 [阶段状态](STATUS.md)、[命题台账](THEOREMS.md)、[证明义务](OBLIGATIONS.md) 和 [研究日志](RESEARCH_LOG.md) 开始。参考 Lean 源码的版本、依赖图及数学方法见 [研读记录](references/LEAN_READING.md)。本公开仓库按所有者选择保存代码、证书与研究台账；任务书全文与论文工作稿由所有者本地保管。
+本轮的研究方式复盘、RH/GRH 源码对照与阶段目标见 [方法复盘](METHOD_REVIEW.md)。从 [阶段状态](STATUS.md)、[命题台账](THEOREMS.md)、[证明义务](OBLIGATIONS.md) 和 [研究日志](RESEARCH_LOG.md) 开始。参考 Lean 源码的版本、依赖图及数学方法见 [研读记录](references/LEAN_READING.md)。本公开仓库按所有者选择保存代码、证书与研究台账；任务书全文与论文工作稿由所有者本地保管。
 
 ## 可复现检查
 
@@ -16,6 +16,7 @@ python experiments/survival_windows.py
 python experiments/record_products.py
 python experiments/orbit_constraints.py
 python experiments/boundary_words.py
+python experiments/method_checks.py
 python experiments/short_cycles.py
 python experiments/constants.py
 python -m pip install -r experiments/requirements.txt
@@ -38,3 +39,5 @@ lake env lean experiments/Audit.lean
 experiments/base.tsv.gz 和 million.tsv.gz 每行依次为素数、到周期的距离、末位扩展整数的有序素因子列（含重数），三列以制表符分隔。最大因子即后继。距离零的行逐边验证完整周期，其余行严格降一。校验器还检查所有种子覆盖、全部中间节点可达、因子乘积及素性，遇到坏行即失败。million.tsv.gz 包括起点超过百万的必要中间点。
 
 短周期证明的理论依据、余因子词的完备性和两个独立复算见 [命题台账](THEOREMS.md) 及 [审计记录](AUDIT.md)。每个数据文件的 SHA-256 见 experiments/SHA256SUMS。boundary_words.py 还会从头检查长六步首降实例的 Lucas 证书，枚举混合段的六种早期约分素数，并正向重建模 13 的返回词计数。它把 JSON 输出到标准输出，可与保存的 boundary-words.json 逐字节对照。
+
+method_checks.py 从完整图重放运行最小值与乘法阶界，枚举总指数至 4 的不同返回源类，并对 3660 个返回词列独立重放三份重复的普通整数提升。其标准输出可与 experiments/method-checks.json 逐字节对照。

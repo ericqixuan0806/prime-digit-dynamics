@@ -67,4 +67,55 @@ theorem return_count_weights_mod13 : ∀ y : Fin 13,
     returnIncomingWeight13 returnCountUpper13 3620 400 y ≤ 32761 * returnCountUpper13 y.val ∧
     81 * returnCountLower13 y.val ≤ returnIncomingWeight13 returnCountLower13 9 1 y := by decide
 
+/-- With a target coprime to 21, an ascending return step decodes uniquely. -/
+theorem return_unit_step_unique {u v y z : ℕ}
+    (first : u=1 ∨ u=3 ∨ u=7 ∨ u=9) (second : v=1 ∨ v=3 ∨ v=7 ∨ v=9)
+    (y3 : ¬ 3 ∣ y) (y7 : ¬ 7 ∣ y) (z3 : ¬ 3 ∣ z) (z7 : ¬ 7 ∣ z)
+    (same : u*y=v*z) : u=v ∧ y=z := by
+  rcases first with rfl | rfl | rfl | rfl <;>
+    rcases second with rfl | rfl | rfl | rfl <;> omega
+
+def terminalUnitLifts (a b : Fin 21) : Finset (Fin 21) :=
+  Finset.univ.filter fun h => ((a.val*h.val+b.val)%21).Coprime 21
+
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 1500000 in
+theorem terminal_unit_lift_card : ∀ a b : Fin 21, a.val.Coprime 21 →
+    (terminalUnitLifts a b).card = 12 := by decide
+
+/-- If two words give the same source modulo their common 21-power, a lift
+    of this source can make both formal terminal values units at once. -/
+theorem joint_terminal_unit_lift (a b c d : Fin 21)
+    (ha : a.val.Coprime 21) (hc : c.val.Coprime 21) :
+    ∃ h ∈ terminalUnitLifts a b, h ∈ terminalUnitLifts c d := by
+  by_contra! h
+  have disjoint := Finset.disjoint_left.mpr h
+  have bound := Finset.card_le_univ (terminalUnitLifts a b ∪ terminalUnitLifts c d)
+  rw [Finset.card_union_of_disjoint disjoint,terminal_unit_lift_card a b ha,
+    terminal_unit_lift_card c d hc,Fintype.card_fin] at bound
+  omega
+
+
+/-- Repetition of a positive affine word forces a growing ordinary divisor
+    of one fixed integer attached to its starting value. -/
+theorem repeated_word_divisor {M g C : ℕ} (cop : M.Coprime (M+g))
+    (x : ℕ → ℕ) (k : ℕ) (word : ∀ i < k, M*x (i+1) = (M+g)*x i+C) :
+    M^k ∣ g*x 0+C := by
+  have iterate (j : ℕ) (bound : j ≤ k) :
+      M^j*(g*x j+C) = (M+g)^j*(g*x 0+C) := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      have next := word j (by omega)
+      have prev := ih (by omega)
+      calc
+        _ = M^j*(g*(M*x (j+1))+M*C) := by rw [pow_succ]; ring
+        _ = M^j*((M+g)*(g*x j+C)) := by rw [next]; ring
+        _ = (M+g)*(M^j*(g*x j+C)) := by ring
+        _ = _ := by rw [prev,pow_succ]; ring
+  have cp : (M^k).Coprime ((M+g)^k) := (cop.pow_left k).pow_right k
+  apply cp.dvd_of_dvd_mul_left
+  rw [← iterate k le_rfl]
+  exact dvd_mul_right _ _
+
 end PrimeDynamics

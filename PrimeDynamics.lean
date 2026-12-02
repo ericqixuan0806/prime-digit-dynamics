@@ -15,3 +15,4 @@ import PrimeDynamics.RecordDigitWindows
 import PrimeDynamics.AdjacentGap
 import PrimeDynamics.RegularRecords
 import PrimeDynamics.ReturnLifts
+import PrimeDynamics.RunningMinima

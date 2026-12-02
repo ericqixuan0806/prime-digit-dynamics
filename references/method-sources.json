@@ -1,0 +1,83 @@
+{
+  "checked_utc_date": "2026-12-02",
+  "original": {
+    "repo": "CocoSgt/riemann-hypothesis-lean",
+    "commit": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "announcement_sha256": "3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d",
+    "author_archive_sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+    "selected_file_sha256": {
+      "src/Main.lean": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+      "src/Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean": "a5f71e107087e37b2c598709795b0f56c0a6741cf1e8ab99ee1f97e2fce0fe34",
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean": "d2df45a5cf337190ae6f885e8e43056ae4e804ae8da250a2ab0abd64b1ca7080",
+      "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean": "7d1d7972a4abe1284c5e4da9dd65a6eb605b06efb5e993b298fe5aaed88e9adf",
+      "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean": "b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4",
+      "src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/YEPEComm.lean": "94bcc3aa04b4d9b78066baea67fb6ac1ab77189a38480059cf27ecee0f4eca45"
+    }
+  },
+  "readable": {
+    "repo": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "git_tree": "5eb1240f03e791edd3fc7aa84a3a7d8dc3997b7f",
+    "selected_files": {
+      "README.md": {
+        "sha256": "64013d96486fb6b91793cfb522f9ab0b221ed8c81e96690a4f4c41ca5b8a7851",
+        "git_blob": "fdca72cbfa3557506543b662317267897e0058a0"
+      },
+      "grh/GUIDE.md": {
+        "sha256": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+        "git_blob": "c2acf9584b58efcb39ac1d668d25c107c3e76a0b"
+      },
+      "grh/src/Main.lean": {
+        "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+        "git_blob": "1adf4187a938510363cdb0dde0a6d628ff39c600"
+      },
+      "grh/src/New/Main.lean": {
+        "sha256": "0a0108d5beb6d534c71d710c2dcd7c6756705bdac2335492da2657be756428ca",
+        "git_blob": "fc0ae69627d2e66c3d1d57815d42f0aac5823432"
+      },
+      "grh/src/New/OneLift/LiftVolumeHeight.lean": {
+        "sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+        "git_blob": "7773d1334443460b5c920472da37b9e4b77ddb99"
+      },
+      "grh/src/New/Reduction/Data/Existence.lean": {
+        "sha256": "a142ae33ef8c44860225149573b2411227cee66bd3dcca33b3c61d61d7cde125",
+        "git_blob": "04b419440e5a6dc097a63c51513dc2f2ed702c3b"
+      },
+      "grh/src/New/Reduction/MainInequality.lean": {
+        "sha256": "521a8a669cc7f6d35b74ffe1e1bbec432c9012285a927b01e7047c4c161ea452",
+        "git_blob": "97f83ab52b2feb420e952a2722b4cef454b9e579"
+      },
+      "grh/src/New/Reduction/OneSidedBound.lean": {
+        "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+        "git_blob": "99e5240de112527b739068b692e5007720d310c1"
+      },
+      "grh/src/New/Reduction/PrimeSums.lean": {
+        "sha256": "b4c7635a7c0e9ab604312e85615d2a580b9dd6ed0cd98c1d7f18edf2522b5cfe",
+        "git_blob": "3151f03f8b7e471d0b8ca347d4364a95cec6c89e"
+      },
+      "grh/src/New/Reduction/ShortAndEnough.lean": {
+        "sha256": "d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c",
+        "git_blob": "5cdf6a9a61c20ad5f69e7bd8109d307027833383"
+      },
+      "grh/src/New/Reduction/Zeros/Criterion.lean": {
+        "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6",
+        "git_blob": "5c06362a50e044d491423fb3d830bae6a50c0075"
+      },
+      "grh/src/Statements.lean": {
+        "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+        "git_blob": "1cd1bce93344065936b2b392b23306254e0785ef"
+      }
+    }
+  },
+  "external_verification_reports": {
+    "https://math.mit.edu/~drew/grh/": {
+      "page_as_read_sha256": "c77830e01e90c059f2b7f7919a328d647720c51db886cd89e3bddfc2110d1d69",
+      "page_updated_utc": "2026-11-27 17:27"
+    },
+    "https://math.mit.edu/~drew/shortgrh/": {
+      "page_as_read_sha256": "b19fb2febcf84f1cf0edfaf1981f0c13398f3affadea00f72c0c98a8c93e08d9",
+      "page_updated_utc": "2026-11-27 17:27"
+    }
+  }
+}

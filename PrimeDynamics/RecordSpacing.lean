@@ -62,6 +62,19 @@ theorem pureRun_scaled_shift (x i s : ℕ) :
     rw [pureRun_digit,pow_succ]
     nlinarith only [ih]
 
+/-- A return exponent forces the closing divisor to equal the earlier prime,
+    even when the prime is larger than the block head. -/
+theorem earlier_prime_of_return {x i s q : ℕ} (hq : q.Prime) (nine : ¬ q ∣ 9)
+    (earlier : (pureRun x i).Prime) (hit : q ∣ pureRun x (i+s))
+    (ret : 10^s ≡ 1 [MOD q]) : q = pureRun x i := by
+  have same : 9*pureRun x (i+s)+lastDigit x ≡ 9*pureRun x i+lastDigit x [MOD q] := by
+    rw [pureRun_scaled_shift]
+    simpa only [one_mul] using ret.mul_right (9*pureRun x i+lastDigit x)
+  have undo := same.add_right_cancel' (lastDigit x)
+  have divides : q ∣ 9*pureRun x i := Nat.modEq_zero_iff_dvd.mp
+    (undo.symm.trans (dvd_mul_of_dvd_right hit 9).modEq_zero_nat)
+  exact ((Nat.dvd_prime earlier).mp ((hq.dvd_mul.mp divides).resolve_left nine)).resolve_left hq.ne_one
+
 /-- No positive return exponent through a pure run can occur at a small
     divisor of its closing extension when all preceding states are larger primes. -/
 theorem no_short_return_in_run {x h q s : ℕ} (hq : q.Prime) (nine : ¬ q ∣ 9)
@@ -69,21 +82,52 @@ theorem no_short_return_in_run {x h q s : ℕ} (hq : q.Prime) (nine : ¬ q ∣ 9
     (hit : q ∣ pureRun x h) (positive : 0 < s) (short : s ≤ h) :
     ¬ (10^s ≡ 1 [MOD q]) := by
   intro ret
-  let i := h-s
-  have idx : i+s = h := Nat.sub_add_cancel short
-  have back := pureRun_scaled_shift x i s
-  rw [idx] at back
-  have same : 9*pureRun x h+lastDigit x ≡ 9*pureRun x i+lastDigit x [MOD q] := by
-    rw [back]
-    simpa only [one_mul] using ret.mul_right (9*pureRun x i+lastDigit x)
-  have undo := same.add_right_cancel' (lastDigit x)
-  have divides : q ∣ 9*pureRun x i := Nat.modEq_zero_iff_dvd.mp
-    (undo.symm.trans (dvd_mul_of_dvd_right hit 9).modEq_zero_nat)
-  have atI := (hq.dvd_mul.mp divides).resolve_left nine
-  obtain ⟨primeI,ltI⟩ := states i (by dsimp [i]; omega)
-  rcases (Nat.dvd_prime primeI).mp atI with one | eq
-  · exact hq.ne_one one
-  · omega
+  obtain ⟨primeI,ltI⟩ := states (h-s) (by omega)
+  have earlier := earlier_prime_of_return hq nine primeI
+    (show q ∣ pureRun x ((h-s)+s) by rwa [Nat.sub_add_cancel short]) ret
+  omega
+
+/-- On a prime run an early return must be an earlier state dividing the
+    repunit of the return length. This bounds the block length without a gap assumption. -/
+theorem pure_return_height {x h q s : ℕ} (start : 0 < x) (hq : q.Prime) (nine : ¬ q ∣ 9)
+    (states : ∀ i < h, (pureRun x i).Prime) (hit : q ∣ pureRun x h)
+    (positive : 0 < s) (ret : 10^s ≡ 1 [MOD q]) :
+    h < 2*s ∧ (s ≤ h → q=pureRun x (h-s) ∧ 10^(h-s)*x ≤ q ∧ q ≤ repunit s) := by
+  have admissible (short : s ≤ h) : q=pureRun x (h-s) ∧ 10^(h-s)*x ≤ q ∧ q ≤ repunit s := by
+    have earlier := earlier_prime_of_return hq nine (states (h-s) (by omega))
+      (show q ∣ pureRun x ((h-s)+s) by rwa [Nat.sub_add_cancel short]) ret
+    have same : 9*repunit s + 1 ≡ 0+1 [MOD q] := by rw [repunit_identity,zero_add]; exact ret
+    have rep := (hq.dvd_mul.mp (Nat.modEq_zero_iff_dvd.mp (same.add_right_cancel' 1))).resolve_left nine
+    have posR : 0 < repunit s := by
+      cases s with
+      | zero => omega
+      | succ k => simp [repunit]
+    refine ⟨earlier,?_,Nat.le_of_dvd posR rep⟩
+    rw [earlier,pureRun_affine]
+    omega
+  refine ⟨?_,admissible⟩
+  by_contra! long
+  obtain ⟨_,low,high⟩ := admissible (by omega)
+  have index : s ≤ h-s := by omega
+  have powers := Nat.pow_le_pow_right (by decide : 0 < 10) index
+  have scaled : 10^(h-s) ≤ 10^(h-s)*x := Nat.le_mul_of_pos_right _ start
+  have id := repunit_identity s
+  omega
+
+/-- The height/order dichotomy applies to every actual block and every prime
+    of its terminal cofactor, including blocks in cycles of arbitrary product gap. -/
+theorem actual_run_return_height {p k q s : ℕ} (hp : p.Prime)
+    (units : ∀ i < k, cofactor p i=1) (hq : q.Prime) (nine : ¬ q ∣ 9)
+    (hit : q ∣ cofactor p k) (positive : 0 < s) (ret : 10^s ≡ 1 [MOD q]) :
+    k+1 < 2*s ∧ (s ≤ k+1 →
+      q=pureRun p (k+1-s) ∧ 10^(k+1-s)*p ≤ q ∧ q ≤ repunit s) := by
+  have div := dvd_mul_of_dvd_left hit (state p (k+1))
+  rw [step_factor hp k,(actual_pure_prefix hp k units).1] at div
+  change q ∣ pureRun p (k+1) at div
+  apply pure_return_height hp.pos hq nine _ div positive ret
+  intro i hi
+  rw [← (actual_pure_prefix hp i (fun j hj => units j (by omega))).1]
+  exact iterate_prime hp i
 
 /-- A prime shared by two products of the same excess yields a return
     exponent for ten, without an assumption on the other prime factors. -/

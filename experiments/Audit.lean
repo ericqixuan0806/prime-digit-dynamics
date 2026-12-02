@@ -144,3 +144,16 @@ open PrimeDynamics
 #print axioms mixed_two_step_residue
 #print axioms six_orders_exclude_780
 #print axioms mixed_second_prime_table
+#print axioms running_minimum_edge
+#print axioms valley_endpoint_product
+#print axioms valley_digit_product_bound
+#print axioms valley_cost_height_bound
+#print axioms valley_height_of_cost_bound
+#print axioms interior_drops_example
+#print axioms earlier_prime_of_return
+#print axioms pure_return_height
+#print axioms actual_run_return_height
+#print axioms return_unit_step_unique
+#print axioms terminal_unit_lift_card
+#print axioms joint_terminal_unit_lift
+#print axioms repeated_word_divisor

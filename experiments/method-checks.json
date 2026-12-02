@@ -1,0 +1,58 @@
+{
+  "orders_on_graph_blocks": {
+    "block_prime_checks": 41155,
+    "early_returns_observed": 0
+  },
+  "real_records": {
+    "completed_first_descents": 102245,
+    "example": {
+      "cofactors": [
+        1,
+        1,
+        19,
+        1,
+        4437,
+        13
+      ],
+      "excess": 95939,
+      "gross_ratio": "63184211/142403",
+      "path": [
+        120049,
+        1200499,
+        12004999,
+        6318421,
+        63184211,
+        142403,
+        109541
+      ],
+      "terminal_floor_ratio": "120049/109541"
+    },
+    "interior_pairs_on_long_records": 1465
+  },
+  "repeated_words": {
+    "copies_per_integer_lift": 3,
+    "words_of_one_or_two_returns": 3660
+  },
+  "return_classes": [
+    {
+      "classes_surviving_13": 10,
+      "distinct_classes": 10,
+      "exponent": 1
+    },
+    {
+      "classes_surviving_13": 150,
+      "distinct_classes": 150,
+      "exponent": 2
+    },
+    {
+      "classes_surviving_13": 1998,
+      "distinct_classes": 2000,
+      "exponent": 3
+    },
+    {
+      "classes_surviving_13": 26615,
+      "distinct_classes": 27500,
+      "exponent": 4
+    }
+  ]
+}
