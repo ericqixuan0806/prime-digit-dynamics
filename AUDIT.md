@@ -77,3 +77,13 @@ RH 两镜像、原归档和 MIT 核验日志的核对结果见 references/LEAN_R
 - 对图中非单位边后的互异起点重放纯块，核查 41155 个满足 $q\nmid90$ 的块与末余因子素数 $q$ 的组合，无一个实测阶不超过该块长。C8 对早返项保留了完整的等式分支。已知 26 周期的 19 次约分把它分成 19 块，最长块从 23 开始，$h=4$，末余因子为 353，其阶为 32。C5 的台账措辞已按论文原定理明确为“设周期含至少两次约分”，单次约分仍另由 C3、C4 管理。
 - 在固定 Lean 4.19.0、Mathlib c44e0c8e 下，本地与一个从零编译项目模块的目录均完成 lake build，后者复用已固定的依赖包。两份公理报告逐字节一致。155 个互异的指定声明均在表中，传递公理并集为 propext、Classical.choice、Quot.sound。源码未发现新增公理或证明占位。独立目录重算 statistics.json、boundary-words.json、method-checks.json 与保存值逐字节相同，14 份数据指纹通过核对。本地论文共 26 页，第 7 节保留 S2、S3、S5、S7 的完整人工证明与阈值，第 12 节给 T13、Z5、Z6、C8、D2 的证明。[独立构建](experiments/logs/method-clean-build.txt) · [公理清单](experiments/logs/axioms.txt) · [本轮数据](experiments/method-checks.json)
 - 重新计算作者包及公告、原版选定七个文件和可读版十二份材料的 SHA-256，可读版文件与固定 Git 树逐项吻合。Sutherland 报告的原版与两个短版完整核验没有在本地重跑。[固定源码清单](references/method-sources.json) · [逐步数学研读](references/LEAN_READING.md)
+
+## 2026-12-03　尾部最小值和固定余量后的转移
+
+- 以公开提交 b59ce30 为起点，重新检查上次正极限乘积判据。后缀最小值总能在自然数值域中达到；时刻唯一用到确定性无界轨道的单射性。每次首降前全体状态均不低于段首。Lean 接合显式给每个真实转移的首降词及其唯一性，成本等价使用实数端点乘积。
+- T15 计入的事件必须已跌破当时的运行低点。T16 从固定 E、B 反复出现，只在固定末位型的无穷子列上取得固定进位。Lean 的 actual_resonant_endpoints 由真实边取得正整数格点、极限值以及最终等于下一谷值。最简分母去掉 2、5 后等于 E/gcd(E,d) 的全部量词及排除有限小数是人工证明。T17 计 28 个素数状态，允许被标记点在片段的任何位置。
+- T18 的有限声明用九个原根素数的阶公倍数 73956960 覆盖所有长指数。对 q=7 单独使用整式，因为 7 整除 E，不能在该域中除以 E。其余域和末位留下五行，模 71 的零分别出现在第 32、34、7、32、7 步，均位于已假定的纯素数片段内。按间距穷尽与按指数先做五模 CRT 两种方法分别重算候选集合。本结论对任意块长 h≥96 有效，数值一千万是排除上限，并非声称存在紧邻其上的实际块。
+- T19 保留完整首降段的实际余因子积。2t≤z 仅用于线性截距估计；因时间已经很长而落在反向不等式的一支，在推出渐近时长下界时另行处理。形式化 after_reset_record_span 的九成单位余量直接作用于同一转移的两个真实标记，包含转移首点。七次转移的范围来自 k+1−m≤7；仅末约分用于将 x−y 识别为真实净降幅。
+- 在独立目录仅复用固定版本依赖，从头构建本项目并重跑公理报告。207 个指定声明的报告与主工作区逐字节一致，传递公理的并集为 propext、Classical.choice、Quot.sound。没有新增 axiom、sorry、admit、unsafe 或 native_decide。独立目录从两个原始压缩图和递归素性证书重新生成 statistics.json、boundary-words.json、method-checks.json、endpoint-losses.json，四份均逐字节符合。百万图 102245 个已完成首降全部符合 T19 数值不等式，3888 个无进位，95 个在末块前已有约分。[独立构建](experiments/logs/valley-clean-build.txt) · [公理](experiments/logs/axioms.txt) · [新证书](experiments/endpoint-losses.json)
+
+本轮归档的公开 SHA-256 校验指纹如下。恢复版 PDF 为 `60ca1dd32b297dbee6631116f9b7f3702d1074f6caf42a2ccf418f3a156093b6`，九份历史论文原文的逐件来源清单为 `6b94c1d2c8f3059cc0bbf95a6596b0a041f7b76accca1fd029168c7f7eb4b7c8`，所有者提交的 b59ce30 公开源码 ZIP 为 `01cbd85fedbb55207a36bac720a5a2bd7d4238b7272b0d6888573d6e7e7b9c1f`。历史论文全文和任务书原件仍待找回。

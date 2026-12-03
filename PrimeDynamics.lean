@@ -16,3 +16,9 @@ import PrimeDynamics.AdjacentGap
 import PrimeDynamics.RegularRecords
 import PrimeDynamics.ReturnLifts
 import PrimeDynamics.RunningMinima
+import PrimeDynamics.ValleyOrbit
+import PrimeDynamics.EndpointLoss
+import PrimeDynamics.RecordGrid
+import PrimeDynamics.GridLimit
+import PrimeDynamics.PureEndpointLocks
+import PrimeDynamics.FirstDescentDuration
