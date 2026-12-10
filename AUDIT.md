@@ -87,3 +87,13 @@ RH 两镜像、原归档和 MIT 核验日志的核对结果见 references/LEAN_R
 - 在独立目录仅复用固定版本依赖，从头构建本项目并重跑公理报告。207 个指定声明的报告与主工作区逐字节一致，传递公理的并集为 propext、Classical.choice、Quot.sound。没有新增 axiom、sorry、admit、unsafe 或 native_decide。独立目录从两个原始压缩图和递归素性证书重新生成 statistics.json、boundary-words.json、method-checks.json、endpoint-losses.json，四份均逐字节符合。百万图 102245 个已完成首降全部符合 T19 数值不等式，3888 个无进位，95 个在末块前已有约分。[独立构建](experiments/logs/valley-clean-build.txt) · [公理](experiments/logs/axioms.txt) · [新证书](experiments/endpoint-losses.json)
 
 本轮归档的公开 SHA-256 校验指纹如下。恢复版 PDF 为 `60ca1dd32b297dbee6631116f9b7f3702d1074f6caf42a2ccf418f3a156093b6`，九份历史论文原文的逐件来源清单为 `6b94c1d2c8f3059cc0bbf95a6596b0a041f7b76accca1fd029168c7f7eb4b7c8`，所有者提交的 b59ce30 公开源码 ZIP 为 `01cbd85fedbb55207a36bac720a5a2bd7d4238b7272b0d6888573d6e7e7b9c1f`。历史论文全文和任务书原件仍待找回。
+
+## 2026-12-10　整词后缀与十一转移
+
+- 基准为 0197b7ed48c2b5ec65fb6c3810d2345940a4d7e9。12 月 6 日中断时的 227 项声明另做过独立构建。本轮写入 T24 后，仅复用固定第三方依赖，在新目录重建全部项目模块。Lean 4.19.0、Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b。231 个不同指定声明的两份公理报告逐字节相同，传递公理并集为 propext、Classical.choice、Quot.sound。项目及审计源码未检出额外公理、证明占位或 native_decide。
+- T20 的中心余数有符号。T21 先固定时长差、端点余量及数字，再分别处理两个不平衡方向和长度差固定的子列。T22 在固定末块端用 $b>10^h$ 及全词末位。已核验闭包的 102245 个完整首降中，恰有两次约分的有 11610 个，对应超额 1、3、7 的段分别有 2、3、0 个。四种人为有理中心共做 408980 次检验，只用于复核整除恒等式。
+- T23 单约分只余偏移 6，由 T18 排除。两约分有 $bq=10^r+21f$，$1\le r\le11$。普通试除与按较小因子的两个模 210 剩余类枚举独立得到偏移 8 的 $(b,q,f)=(17671,5659,9)$，模 17671 的 215 次幂将其排除。Lean 从有符号的端点整式得出矛盾。由 T16 原轨道取得这些整式，以及 T21 的子列组合，详见论文手证。
+- T24 从实际 $M,C$ 给出 $10C\le9hb$ 与首余因子消元，零误差的数值长度界亦已形式化。统一分母、素数短返回和对数下界的组合见论文。真实有限首降 $472399,674857,613507,471929$ 的三条边余因子为 7、11、13。
+- 从分别复制的原始因子表重算 statistics.json、method-checks.json、endpoint-losses.json 和 two-block-descents.json。四份输出与库中版本逐字节匹配，16 项 SHA-256 清单通过。23 页私有论文含 T20–T24、Z7 和 C9。PDF 的 SHA-256 为 `a7f183a12290266f54566a6124981a587d552433d4a2766e89f49a7678e7bf31`。
+
+[独立构建](experiments/logs/two-block-clean-build.txt) · [公理审计](experiments/logs/axioms.txt) · [整数证书](experiments/two-block-descents.json)

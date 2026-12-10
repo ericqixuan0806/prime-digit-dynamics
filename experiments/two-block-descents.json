@@ -1,0 +1,207 @@
+{
+  "certified_edges": 102281,
+  "finite_arithmetic": {
+    "modulus": 30030,
+    "quadratic_divisor_checks": 972,
+    "six_residues": [
+      17,
+      107,
+      1007,
+      10007,
+      9917,
+      9017
+    ],
+    "zero_remainder_excess_7": [
+      [
+        1,
+        3,
+        9
+      ],
+      [
+        1,
+        9,
+        7
+      ]
+    ]
+  },
+  "known_cycle": {
+    "E_mod_3": 2,
+    "adjacent_pairs": 14,
+    "blocks": 19,
+    "length_two_ending_in_three": 2,
+    "period": 26
+  },
+  "paired_endpoints": {
+    "excluded_modulus": 17671,
+    "negative_seven_power": 4742,
+    "power": 215,
+    "single_reduction_classes_before_T18": [
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        6,
+        9,
+        9
+      ]
+    ],
+    "survivors_after_power_test": 0,
+    "ten_power": 1,
+    "two_reduction_windows": [
+      {
+        "before_power_test": [],
+        "r": 1
+      },
+      {
+        "before_power_test": [],
+        "r": 2
+      },
+      {
+        "before_power_test": [],
+        "r": 3
+      },
+      {
+        "before_power_test": [],
+        "r": 4
+      },
+      {
+        "before_power_test": [],
+        "r": 5
+      },
+      {
+        "before_power_test": [],
+        "r": 6
+      },
+      {
+        "before_power_test": [],
+        "r": 7
+      },
+      {
+        "before_power_test": [
+          [
+            17671,
+            5659,
+            9
+          ]
+        ],
+        "r": 8
+      },
+      {
+        "before_power_test": [],
+        "r": 9
+      },
+      {
+        "before_power_test": [],
+        "r": 10
+      },
+      {
+        "before_power_test": [],
+        "r": 11
+      }
+    ]
+  },
+  "words": {
+    "counts": {
+      "centered_tests": 408980,
+      "first_descents": 102245,
+      "tail_at_least_two_small_excess": 2,
+      "two_reductions": 11610
+    },
+    "largest_observed_shorter_length": {
+      "cofactors": [
+        67,
+        92701
+      ],
+      "end": 2699,
+      "lengths": [
+        3,
+        3
+      ],
+      "middle": 250199,
+      "net_gap": 14064,
+      "seed": 16763,
+      "total_excess": 5210967
+    },
+    "short_suffix_low_excess": [
+      {
+        "cofactors": [
+          7,
+          11,
+          13
+        ],
+        "lengths": [
+          1,
+          1,
+          1
+        ],
+        "seed": 472399,
+        "states": [
+          472399,
+          674857,
+          613507,
+          471929
+        ],
+        "total_excess": 1
+      },
+      {
+        "cofactors": [
+          7,
+          11,
+          13
+        ],
+        "lengths": [
+          1,
+          1,
+          1
+        ],
+        "seed": 691231,
+        "states": [
+          691231,
+          987473,
+          897703,
+          690541
+        ],
+        "total_excess": 1
+      }
+    ],
+    "smallest_observed_examples": {
+      "1": {
+        "cofactors": [
+          91,
+          11
+        ],
+        "end": 280603,
+        "lengths": [
+          2,
+          1
+        ],
+        "middle": 308663,
+        "net_gap": 280,
+        "seed": 280883,
+        "total_excess": 1
+      },
+      "3": {
+        "cofactors": [
+          59,
+          17
+        ],
+        "end": 107581,
+        "lengths": [
+          2,
+          1
+        ],
+        "middle": 182887,
+        "net_gap": 322,
+        "seed": 107903,
+        "total_excess": 3
+      }
+    },
+    "two_by_small_total_excess": {
+      "1": 2,
+      "3": 3,
+      "7": 0
+    }
+  }
+}

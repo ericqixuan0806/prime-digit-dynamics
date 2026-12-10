@@ -22,3 +22,6 @@ import PrimeDynamics.RecordGrid
 import PrimeDynamics.GridLimit
 import PrimeDynamics.PureEndpointLocks
 import PrimeDynamics.FirstDescentDuration
+import PrimeDynamics.TwoBlockDescent
+import PrimeDynamics.PairedResets
+import PrimeDynamics.FirstReductionSuffix

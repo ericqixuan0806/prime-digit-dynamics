@@ -70,3 +70,7 @@ Z4 中对应的相邻修正可直接从返回词的精确仿射式求出，反�
 ## 2026-12-03　同一有限族的局部整除和取整误差
 
 逐字节取自可读版提交 72fead102f663d5c7a407964a13dc0cf9d977207 的 ShortAndEnough.lean，SHA-256 为 d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c。第 49–88 行对同一份数据 D 取得每个位置的整除误差、对任意有限 U 的统一加权误差，以及在该误差容许内的局部增益和余长度。第 93–151 行在指定的同一有限素数族上写乘积、取对数，整数下取整造成的每处单位损失计入同一族的对数和。本文对应的可迁移步骤是先选同一条确定性轨道的真实低点，再比较其整除量、高度下降和进位的误差。T14 在相邻被选低点之间只收费一次，T16 将端点的进位显式保留到最后取整。该参考文件中的局部结构、数论存在性及 RH/GRH 均不作为本题假设。[固定源码](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L49-L151)
+
+## 2026-12-06 至 12-10　同一份数据的两侧误差
+
+重取原版固定提交 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 中 LevelOfCongruence.lean，SHA-256 为 b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4。第 68–79 行的 Vvar_bound5 在同一数据纤维内选取两个索引，将一个指数的上界、另一指数的下界与共同的局部计数差结合；第 105 行起的 key_identity5 在固定数据上清除共有项。本轮对应的是先证明前后端点来自同一轨道、共享同一有理数，再消除它。T23 中强迫整数余数为零及两次约分分类来自本题的十进仿射恒等式，并不调用该文件的解析估计或 RH/GRH。[固定源码](https://github.com/CocoSgt/riemann-hypothesis-lean/blob/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean#L68-L114)
