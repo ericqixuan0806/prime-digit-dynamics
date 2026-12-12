@@ -1,0 +1,113 @@
+{
+  "centered": {
+    "counts": {
+      "blocks": 122915,
+      "boundary_power_tests": 9578,
+      "first_descents": 102245,
+      "low_excess_multiple_tail_steps": 2,
+      "positive_steps": 139528,
+      "second_power_tests": 3750,
+      "steps": 147890,
+      "three_blocks": 2711,
+      "three_positive_A_B": 15,
+      "three_with_5t_gt_9h": 906,
+      "triangular_hypotheses": 5,
+      "two_prefix_tests": 1039
+    },
+    "examples": {
+      "472399": {
+        "A": 12609,
+        "B": 4581,
+        "D": 100,
+        "L": 837,
+        "e": 1,
+        "h": 2,
+        "states": [
+          472399,
+          674857,
+          613507,
+          471929
+        ],
+        "t": 3,
+        "y": 471929,
+        "z": 472399
+      },
+      "691231": {
+        "A": 1359,
+        "B": 2331,
+        "D": 100,
+        "L": 387,
+        "e": 1,
+        "h": 2,
+        "states": [
+          691231,
+          987473,
+          897703,
+          690541
+        ],
+        "t": 3,
+        "y": 690541,
+        "z": 691231
+      },
+      "nonnegative": {
+        "D": 1000000000,
+        "e": 23567615081,
+        "factors": [
+          7,
+          119,
+          27,
+          497,
+          7,
+          429
+        ],
+        "first_cut": 301633695404143638732,
+        "y": 13,
+        "z": 43
+      },
+      "short": {
+        "e": 1392491,
+        "factors": [
+          497,
+          7,
+          429
+        ],
+        "h": 2,
+        "states": [
+          193,
+          1933,
+          19333,
+          389,
+          557,
+          13
+        ],
+        "t": 5,
+        "y": 13,
+        "z": 193
+      }
+    },
+    "first_cut_signs": {
+      "negative": 66,
+      "positive": 15294
+    }
+  },
+  "cycle": {
+    "counts": {
+      "block_prime_pairs": 14,
+      "blocks": 19,
+      "rotations": 26
+    },
+    "early_returns": 0,
+    "gap": 10969258692889610310538241,
+    "period": 26
+  },
+  "edges": 102281,
+  "formal_odd_cancellations": {
+    "exponents": [
+      3,
+      5,
+      7
+    ],
+    "orbit_assumed": false,
+    "tests": 288
+  }
+}

@@ -74,3 +74,7 @@ Z4 中对应的相邻修正可直接从返回词的精确仿射式求出，反�
 ## 2026-12-06 至 12-10　同一份数据的两侧误差
 
 重取原版固定提交 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 中 LevelOfCongruence.lean，SHA-256 为 b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4。第 68–79 行的 Vvar_bound5 在同一数据纤维内选取两个索引，将一个指数的上界、另一指数的下界与共同的局部计数差结合；第 105 行起的 key_identity5 在固定数据上清除共有项。本轮对应的是先证明前后端点来自同一轨道、共享同一有理数，再消除它。T23 中强迫整数余数为零及两次约分分类来自本题的十进仿射恒等式，并不调用该文件的解析估计或 RH/GRH。[固定源码](https://github.com/CocoSgt/riemann-hypothesis-lean/blob/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean#L68-L114)
+
+## 2026-12-12　乘积估计中要逐项保留的整数误差
+
+复核 [ShortAndEnough.lean 第 92–165 行](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L92-L165) 的固定选读件。Git 对象为 5cdf6a9a61c20ad5f69e7bd8109d307027833383，SHA-256 为 d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c，与 method-sources.json 一致。log_invGainFactor_le 在同一素数集合上给出每项取整损失，再统一支付总和。norm_invGainFactor 在给定素数处把其余互素因子的范数归为 1。本题前缀之间大量共享素因子，因此没有逐素数互素的输入。T25 对每个真实切点只用整除和正性得到 $P_i\le F_i$，再把所剩十进指数逐个相加。Z8 保留了每次放大时的分母损失 $(h+1)u$。T26–T27 直接在相同的全段积上取余，没有把近似等式当成整除关系。未调用参考项目的 RH/GRH 结论或假设。

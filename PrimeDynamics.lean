@@ -25,3 +25,5 @@ import PrimeDynamics.FirstDescentDuration
 import PrimeDynamics.TwoBlockDescent
 import PrimeDynamics.PairedResets
 import PrimeDynamics.FirstReductionSuffix
+import PrimeDynamics.CenteredCuts
+import PrimeDynamics.CycleEarlyReturn

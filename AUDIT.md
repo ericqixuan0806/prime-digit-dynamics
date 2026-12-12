@@ -97,3 +97,12 @@ RH 两镜像、原归档和 MIT 核验日志的核对结果见 references/LEAN_R
 - 从分别复制的原始因子表重算 statistics.json、method-checks.json、endpoint-losses.json 和 two-block-descents.json。四份输出与库中版本逐字节匹配，16 项 SHA-256 清单通过。23 页私有论文含 T20–T24、Z7 和 C9。PDF 的 SHA-256 为 `a7f183a12290266f54566a6124981a587d552433d4a2766e89f49a7678e7bf31`。
 
 [独立构建](experiments/logs/two-block-clean-build.txt) · [公理审计](experiments/logs/axioms.txt) · [整数证书](experiments/two-block-descents.json)
+
+## 2026-12-12　逐切点整除与固定次数
+
+- 从 14a0b80f2cf22c875e6c9f18ae7fcc261d62f51e 恢复。主目录和仅复用第三方依赖的新目录各运行 lake build 与 lake env lean experiments/Audit.lean，最终 252 个不同声明的名称、次序与报告相符，两份报告逐字节相同。Lean 4.19.0，Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b。传递公理并集为 propext、Classical.choice、Quot.sound。项目源及审计文件排除注释后无 axiom、sorry、admit、unsafe 或 native_decide。
+- T25 在实际轨道上核验切点整除、逐步及纯块的递推、首次约分处的有符号值、跨过零点后的三角数指数界。actual_cut_triangular_bound 的输入含 $a\ge12$ 及首切点符号。T26 的 cut_power_divisor 对所有自然数次幂核验整除，three_cut_power_five 和 three_cut_length 分别验证获得两个末端选择后的有限算术与时长换算。T27 的 two_cut_prefix_divisor、first_block_plus_one_order 接上第二前缀和真实素数返回。Z8 的符号与指数换算、C10 的原周期早返不等式已有 Lean 证明。统一阈值、渐近分支、奇次幂零值的筛除和周期阶分类仍由论文手证。
+- 在独立目录从原始表重放 statistics.json、method-checks.json、endpoint-losses.json、two-block-descents.json、centered-cuts.json，五份逐字节匹配。17 份清单一致。全图的 102245 个完整首降共核查 147890 个带位置的步和 122915 个块。不同起点的段可共享边。两方向独立构造切点，9578 项首末幂检验、3750 项第二余因子检验及 1039 项双前缀检验均通过。另有 288 项纯整数的奇次幂抵消。完整图中只有两个小超额三约分段，均不达到 $s\ge12$ 的首块门槛。已知周期的 26 个首项界和 14 组块末素因子的检查没有触发早返。
+- 本轮 PDF 共 28 页，SHA-256 为 `739b53deccb9f40cfb5bface83d8e86c1580de5beb5ec08900b453bdf347ea2d`。正文和源码只纳入所有者研究包与私有备份。台账和论文对应同一标签名。原任务书与 12 月 2 日遗失的完整私稿仍缺。
+
+[独立构建](experiments/logs/cuts-clean-build.txt) · [公理报告](experiments/logs/axioms.txt) · [切点证书](experiments/centered-cuts.json)

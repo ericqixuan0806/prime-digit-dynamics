@@ -57,3 +57,7 @@ python tools/checkpoint.py ../checkpoint.zip
 ```
 
 仅含公开源码的 GitHub 下载包与包含论文的研究恢复包是两份交付。后者包含 CHECKPOINT.json、CHECKSUMS.json、paper/main.tex 和 paper/main.pdf。
+
+## 逐切点核验
+
+执行 `python experiments/centered_cuts.py`，标准输出应与 [centered-cuts.json](experiments/centered-cuts.json) 完全一致。程序用同一个完整因子表正向计算前缀积、反向计算后缀截距，逐步和按块核验 T25 的整数恒等式，复算 T26–T27 的幂整除和 C10 的周期首项下界。有限样本的十进分母逐段选择。关于一条假想无限轨道的统一阈值见[台账](THEOREMS.md)。
