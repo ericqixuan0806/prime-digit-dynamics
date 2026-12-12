@@ -27,3 +27,7 @@ import PrimeDynamics.PairedResets
 import PrimeDynamics.FirstReductionSuffix
 import PrimeDynamics.CenteredCuts
 import PrimeDynamics.CycleEarlyReturn
+import PrimeDynamics.ThreeCuts
+import PrimeDynamics.FourCuts
+import PrimeDynamics.LongBlock
+import PrimeDynamics.SparseCuts

@@ -106,3 +106,13 @@ RH 两镜像、原归档和 MIT 核验日志的核对结果见 references/LEAN_R
 - 本轮 PDF 共 28 页，SHA-256 为 `739b53deccb9f40cfb5bface83d8e86c1580de5beb5ec08900b453bdf347ea2d`。正文和源码只纳入所有者研究包与私有备份。台账和论文对应同一标签名。原任务书与 12 月 2 日遗失的完整私稿仍缺。
 
 [独立构建](experiments/logs/cuts-clean-build.txt) · [公理报告](experiments/logs/axioms.txt) · [切点证书](experiments/centered-cuts.json)
+
+## 2026-12-12　多块的共同指数和行列式
+
+- 从 de8fce99bccc365bb0ffd525574cf71699088a9f 接续。Lean 4.19.0，Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b。主目录和独立目录均完成 lake build 与对 experiments/Audit.lean 的核验。独立构建只复用第三方依赖，从空项目构建目录开始，先运行至 LongBlock，加入 SparseCuts 后再构建。最终两份报告逐字节一致，283 条不同声明与审计指令逐项相符，较上阶段增加 31 条。传递公理并集为 propext、Quot.sound、Classical.choice。项目源码及审计文件去注释后没有 axiom、sorry、admit、unsafe 或 native_decide。
+- ThreeCuts.lean 核验真实三块等式、带符号的两指数消元、共同因子的重数障碍、零差消去和两支的部分整除。FourCuts.lean 核验末端整除、T29 的立方界及插值、Z9 的实际移位高度整除和最近幂次。LongBlock.lean 核验 T31 仅一块长时的数字界及超额 11 的有限矛盾。
+- SparseCuts.lean 核验当整数矩阵乘一个指定坐标为 1 的向量且各项都被同一数整除时，该数整除行列式。另核验进位压过末项的估计、精确成比例时的消元、块数上界和变精度的整数代价。构造真实轨道到系数矩阵的全部映射、多项式不可约性、行列式上界、实数递推、子列和阈值的拼接仍为手证。
+- 在独立工作目录重放 statistics、method-checks、endpoint-losses、two-block-descents、centered-cuts、block-obstructions 和 sparse-cuts，七份 JSON 逐字节相同，19 项 SHA-256 全部一致。102281 条边给 102245 个完整首降。2711 个三块段逐段用两个端点中心复核。另有 772206 次二项式、160 次重数和 4152 次立方检验。至少三块的所有段给出 12810 个前缀和 54851 个整数行列式，62702 个内部幂组均非零。独立的 1620 次多项式测试中 1560 次触发不可约条件，另测 15 个严格公因式，800 组尺度中有 689 项变精度次数检验。另用 SymPy 1.14.0 的有理多项式不可约判定及结式独立复核 405 个二项式和 1620 个行列式绝对值，均一致。所有数值均为复核输入或回归样例。
+- 38 页论文的 SHA-256 为 93794f8a934eee9b8878e3a724225394be176c0308c608c3c68799f42b08f4e2。正文只保留在所有者的研究包和指定私有库。现行归档工具逐项核验 ZIP，远端回读和离线重建结果另记在双方同名标签的注释中。
+
+[分阶段独立构建](experiments/logs/blocks-clean-build.txt) · [完整传递公理报告](experiments/logs/axioms.txt) · [端点证书](experiments/block-obstructions.json) · [多项式证书](experiments/sparse-cuts.json)

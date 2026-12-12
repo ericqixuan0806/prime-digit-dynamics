@@ -1,0 +1,38 @@
+{
+  "formal": {
+    "counts": {
+      "determinants": 1620,
+      "irreducible_tests": 1560,
+      "proper_factors": 15
+    },
+    "odd_factor_example": {
+      "A": 1000000000000000001,
+      "e": 1,
+      "j": 3,
+      "t": 54
+    }
+  },
+  "precision": {
+    "degree_checks": 689,
+    "scales": 800,
+    "trivial": 563
+  },
+  "real": {
+    "counts": {
+      "determinants": 54851,
+      "interior_groups": 62702,
+      "prefixes": 12810,
+      "singular": 0
+    },
+    "words_by_blocks": {
+      "3": 2711,
+      "4": 705,
+      "5": 217,
+      "6": 74,
+      "7": 24,
+      "8": 13,
+      "9": 4,
+      "10": 2
+    }
+  }
+}

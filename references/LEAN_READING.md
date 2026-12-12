@@ -78,3 +78,9 @@ Z4 中对应的相邻修正可直接从返回词的精确仿射式求出，反�
 ## 2026-12-12　乘积估计中要逐项保留的整数误差
 
 复核 [ShortAndEnough.lean 第 92–165 行](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L92-L165) 的固定选读件。Git 对象为 5cdf6a9a61c20ad5f69e7bd8109d307027833383，SHA-256 为 d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c，与 method-sources.json 一致。log_invGainFactor_le 在同一素数集合上给出每项取整损失，再统一支付总和。norm_invGainFactor 在给定素数处把其余互素因子的范数归为 1。本题前缀之间大量共享素因子，因此没有逐素数互素的输入。T25 对每个真实切点只用整除和正性得到 $P_i\le F_i$，再把所剩十进指数逐个相加。Z8 保留了每次放大时的分母损失 $(h+1)u$。T26–T27 直接在相同的全段积上取余，没有把近似等式当成整除关系。未调用参考项目的 RH/GRH 结论或假设。
+
+## 2026-12-12　同一个选择的适用范围
+
+继续读 [ShortAndEnough.lean 第 212–282 行](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L212-L282)。沿用前条同一提交和 SHA-256。exists_lowerChain_poincare_eq 先固定扭曲参数，再取得对所有源形式都适用的同一个 Ψ。span_short_integralRamified_eq_top 的 h_chain 对给定的群元素使用同一等式及其大小界。正有理缩放对范数平方的贡献在 normSqAt_normalizedPoincare 中单独写出。
+
+本题须辨明哪些选择可以随指标变化。T28 中首尾共同整除的是同一整段积，不能分开给两边选择不相容的重数。T32 的同一个前缀内必须把每个切点指数放进同一小立方体比较，以取得共同分母。T33 在换到下一个前缀时可重新选择逼近精度，上一前缀的系数大小必须计入新行列式。实际消元、不可约性及次数增长下界均由本题独立推导。没有使用任何 RH 或 GRH 结论。
